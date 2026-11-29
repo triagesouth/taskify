@@ -2,6 +2,10 @@
 
 A lightweight task manager for Windows. Shows what's using your CPU and memory and lets you close it quickly.
 
+## Quick start
+
+Double-click `start.bat`. It builds Taskify and opens it.
+
 ## Features
 
 - Live CPU and memory graphs (last 60 seconds)
