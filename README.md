@@ -12,7 +12,7 @@ Double-click `start.bat`. It builds Taskify and opens it.
 
 - Live CPU and memory graphs (last 60 seconds)
 - Disk throughput
-- Process list sorted by CPU usage, with search
+- Process list with search, click a column to sort by name, CPU or memory
 - End a process with one click
 - Closing the window keeps it running in the tray, double-click the icon to bring it back
 - Start it with a search term to open it already filtered: `Taskify.exe chrome`
