@@ -1,6 +1,6 @@
 # Taskify
 
-A lightweight task manager for Windows. Shows what's using your CPU and memory and lets you close it quickly.
+A small task manager for Windows. Shows what's slowing your PC down and lets you close it.
 
 ![Taskify](docs/screenshot.png)
 

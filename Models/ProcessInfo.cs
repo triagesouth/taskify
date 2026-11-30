@@ -11,7 +11,7 @@ public class ProcessInfo : INotifyPropertyChanged
     public int Id { get; set; }
     public string Name { get; set; } = "";
 
-    /// <summary>Width of the small usage bars in the list, in pixels.</summary>
+    // px
     public const double BarWidth = 80;
 
     public double CpuPercent
@@ -40,7 +40,7 @@ public class ProcessInfo : INotifyPropertyChanged
 
     public double CpuBar => Math.Clamp(_cpuPercent / 100.0, 0, 1) * BarWidth;
 
-    // 2 GB fills the bar, most processes use far less.
+    // 2 GB = full bar
     public double MemoryBar => Math.Clamp(_memoryMB / 2048.0, 0, 1) * BarWidth;
 
     public bool IsSystemProcess { get; set; }

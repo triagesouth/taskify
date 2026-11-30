@@ -30,7 +30,7 @@ public class SystemMonitor
         _memAvailableCounter = new PerformanceCounter("Memory", "Available MBytes");
         _cpuCounter.NextValue();
 
-        // Disk counters can be disabled on some systems, the rest still works without them.
+        // disk counters are turned off on some pcs
         try
         {
             _diskCounter = new PerformanceCounter("PhysicalDisk", "Disk Bytes/sec", "_Total");
@@ -94,7 +94,7 @@ public class SystemMonitor
                     catch { }
                 }
 
-                // Forget processes that have exited so the dictionary doesn't keep growing.
+                // drop processes that closed
                 foreach (var pid in _prevCpuTimes.Keys.Where(id => !alive.Contains(id)).ToList())
                     _prevCpuTimes.Remove(pid);
 

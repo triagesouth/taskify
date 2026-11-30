@@ -83,7 +83,7 @@ public class MainViewModel : INotifyPropertyChanged
     {
         KillProcessCommand = new RelayCommand<int>(KillProcess);
 
-        // "Taskify.exe chrome" starts with the list already filtered.
+        // Taskify.exe chrome -> starts filtered
         var args = Environment.GetCommandLineArgs();
         if (args.Length > 1) _processSearchText = string.Join(" ", args.Skip(1)).Trim();
 
@@ -161,7 +161,6 @@ public class MainViewModel : INotifyPropertyChanged
 public class RelayCommand<T> : ICommand
 {
     private readonly Action<T> _execute;
-    // Commands are always executable, so this event never fires.
     public event EventHandler? CanExecuteChanged { add { } remove { } }
     public RelayCommand(Action<T> execute) => _execute = execute;
     public bool CanExecute(object? parameter) => _execute != null;
