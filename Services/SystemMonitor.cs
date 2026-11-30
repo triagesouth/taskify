@@ -18,6 +18,8 @@ public class SystemMonitor
 {
     private readonly PerformanceCounter _cpuCounter;
     private readonly PerformanceCounter _memAvailableCounter;
+    // doesn't change while running, the WMI query is slow
+    private readonly double _totalMemoryMB;
     private readonly PerformanceCounter? _diskCounter;
     private DateTime _lastTick = DateTime.UtcNow;
     private readonly Dictionary<int, TimeSpan> _prevCpuTimes = new();
@@ -29,6 +31,7 @@ public class SystemMonitor
         _cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
         _memAvailableCounter = new PerformanceCounter("Memory", "Available MBytes");
         _cpuCounter.NextValue();
+        _totalMemoryMB = GetTotalPhysicalMemoryMB();
 
         // disk counters are turned off on some pcs
         try
@@ -52,7 +55,7 @@ public class SystemMonitor
                 telemetry.CpuPercent = Math.Round(_cpuCounter.NextValue(), 1);
 
                 double availMem = _memAvailableCounter.NextValue();
-                telemetry.TotalMemoryMB = GetTotalPhysicalMemoryMB();
+                telemetry.TotalMemoryMB = _totalMemoryMB;
                 telemetry.UsedMemoryMB = telemetry.TotalMemoryMB - availMem;
 
                 var now = DateTime.UtcNow;
