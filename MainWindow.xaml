@@ -168,9 +168,18 @@
                                 <ColumnDefinition Width="50"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="PID" FontSize="11" Foreground="#484F58"/>
-                            <TextBlock Grid.Column="1" Text="Name" FontSize="11" Foreground="#484F58" Margin="8,0,0,0"/>
-                            <TextBlock Grid.Column="2" Text="CPU" FontSize="11" Foreground="#00D4AA" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="3" Text="Memory" FontSize="11" Foreground="#58A6FF" TextAlignment="Right"/>
+                            <Button Grid.Column="1" Content="{Binding NameHeader}" FontSize="11" Foreground="#8B949E"
+                                    HorizontalAlignment="Left" Margin="8,0,0,0" ToolTip="Sort by name"
+                                    Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand"
+                                    Command="{Binding SortCommand}" CommandParameter="name"/>
+                            <Button Grid.Column="2" Content="{Binding CpuHeader}" FontSize="11" Foreground="#00D4AA"
+                                    HorizontalAlignment="Right" ToolTip="Sort by CPU"
+                                    Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand"
+                                    Command="{Binding SortCommand}" CommandParameter="cpu"/>
+                            <Button Grid.Column="3" Content="{Binding MemoryHeader}" FontSize="11" Foreground="#58A6FF"
+                                    HorizontalAlignment="Right" ToolTip="Sort by memory"
+                                    Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand"
+                                    Command="{Binding SortCommand}" CommandParameter="memory"/>
                         </Grid>
 
                         <ListView Grid.Row="2" ItemsSource="{Binding FilteredProcesses}"

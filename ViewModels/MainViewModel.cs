@@ -78,10 +78,19 @@ public class MainViewModel : INotifyPropertyChanged
     public string ProcessCountText => $"{FilteredProcesses.Count} / {Processes.Count} processes";
 
     public ICommand KillProcessCommand { get; }
+    public ICommand SortCommand { get; }
+
+    // "cpu", "memory" or "name"
+    private string _sortBy = "cpu";
+
+    public string NameHeader => "Name" + (_sortBy == "name" ? " ▲" : "");
+    public string CpuHeader => "CPU" + (_sortBy == "cpu" ? " ▼" : "");
+    public string MemoryHeader => "Memory" + (_sortBy == "memory" ? " ▼" : "");
 
     public MainViewModel()
     {
         KillProcessCommand = new RelayCommand<int>(KillProcess);
+        SortCommand = new RelayCommand<string>(SortBy);
 
         // Taskify.exe chrome -> starts filtered
         var args = Environment.GetCommandLineArgs();
@@ -140,12 +149,27 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    private void SortBy(string column)
+    {
+        _sortBy = column;
+        OnPropertyChanged(nameof(NameHeader));
+        OnPropertyChanged(nameof(CpuHeader));
+        OnPropertyChanged(nameof(MemoryHeader));
+        RefreshFilter();
+    }
+
     private void RefreshFilter()
     {
         FilteredProcesses.Clear();
         var query = string.IsNullOrWhiteSpace(_processSearchText)
             ? (IEnumerable<ProcessInfo>)Processes
             : Processes.Where(p => p.Name.Contains(_processSearchText, StringComparison.OrdinalIgnoreCase));
+        query = _sortBy switch
+        {
+            "memory" => query.OrderByDescending(p => p.MemoryMB),
+            "name" => query.OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase),
+            _ => query.OrderByDescending(p => p.CpuPercent),
+        };
         foreach (var p in query.ToList())
             FilteredProcesses.Add(p);
         OnPropertyChanged(nameof(ProcessCountText));
