@@ -60,9 +60,9 @@ public class MainViewModel : INotifyPropertyChanged
         set { _statusText = value; OnPropertyChanged(); }
     }
 
-    public string CpuDisplay => $"CPU {CpuPercent:F0}%";
+    public string CpuDisplay => $"{CpuPercent:F0}%";
     public string MemoryDisplay => $"{MemoryUsedMB / 1024.0:F1}/{MemoryTotalMB / 1024.0:F1} GB ({MemoryPercent:F0}%)";
-    public string DiskDisplay => DiskMBps > 0.1 ? $"DISK {DiskMBps:F1} MB/s" : "DISK -- MB/s";
+    public string DiskDisplay => $"{DiskMBps:F1} MB/s";
 
     public string ProcessSearchText
     {
@@ -82,6 +82,11 @@ public class MainViewModel : INotifyPropertyChanged
     public MainViewModel()
     {
         KillProcessCommand = new RelayCommand<int>(KillProcess);
+
+        // "Taskify.exe chrome" starts with the list already filtered.
+        var args = Environment.GetCommandLineArgs();
+        if (args.Length > 1) _processSearchText = string.Join(" ", args.Skip(1)).Trim();
+
         _monitor = new SystemMonitor();
         _monitor.TelemetryUpdated += OnTelemetryUpdated;
         StartMonitoring();

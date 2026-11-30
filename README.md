@@ -2,6 +2,8 @@
 
 A lightweight task manager for Windows. Shows what's using your CPU and memory and lets you close it quickly.
 
+![Taskify](docs/screenshot.png)
+
 ## Quick start
 
 Double-click `start.bat`. It builds Taskify and opens it.
@@ -13,6 +15,7 @@ Double-click `start.bat`. It builds Taskify and opens it.
 - Process list sorted by CPU usage, with search
 - End a process with one click
 - Closing the window keeps it running in the tray, double-click the icon to bring it back
+- Start it with a search term to open it already filtered: `Taskify.exe chrome`
 
 ## Build
 
